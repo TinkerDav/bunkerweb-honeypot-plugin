@@ -1,0 +1,72 @@
+{
+  "id": "honeypot",
+  "name": "Honeypot",
+  "description": "Block common attack probes with direct-deny ModSecurity rules (phase 1). Default categories are toggled globally; custom URI patterns can be added per service.",
+  "version": "1.0.0",
+  "stream": "no",
+  "settings": {
+    "USE_HONEYPOT": {
+      "context": "multisite",
+      "default": "yes",
+      "help": "Enable the honeypot plugin for this service. Set to 'no' to disable all honeypot rules (including defaults) for a specific service.",
+      "id": "use-honeypot",
+      "label": "Enable Honeypot",
+      "regex": "^(yes|no)$",
+      "type": "check"
+    },
+    "HONEYPOT_CONFIG_LEAKS": {
+      "context": "global",
+      "default": "yes",
+      "help": "Block probes targeting config and secret files (.env, .git, wp-config, .htpasswd, SSH keys, etc.). Rule ID: 9001001.",
+      "id": "honeypot-config-leaks",
+      "label": "Block config/secret leak probes",
+      "regex": "^(yes|no)$",
+      "type": "check"
+    },
+    "HONEYPOT_WORDPRESS": {
+      "context": "global",
+      "default": "yes",
+      "help": "Block probes targeting WordPress paths (wp-admin, wp-login, xmlrpc, wp-cron, etc.). Rule ID: 9001002.",
+      "id": "honeypot-wordpress",
+      "label": "Block WordPress probes",
+      "regex": "^(yes|no)$",
+      "type": "check"
+    },
+    "HONEYPOT_ADMIN_PANELS": {
+      "context": "global",
+      "default": "yes",
+      "help": "Block probes targeting admin panels (phpMyAdmin, Adminer, cPanel, Tomcat Manager, etc.). Rule ID: 9001003.",
+      "id": "honeypot-admin-panels",
+      "label": "Block admin panel probes",
+      "regex": "^(yes|no)$",
+      "type": "check"
+    },
+    "HONEYPOT_PHP_SHELLS": {
+      "context": "global",
+      "default": "yes",
+      "help": "Block probes targeting PHP web shells and known exploit paths (c99, r57, b374k, eval-stdin, etc.). Rule ID: 9001004.",
+      "id": "honeypot-php-shells",
+      "label": "Block PHP shell probes",
+      "regex": "^(yes|no)$",
+      "type": "check"
+    },
+    "HONEYPOT_FRAMEWORK_DEBUG": {
+      "context": "global",
+      "default": "yes",
+      "help": "Block probes targeting framework debug endpoints (Laravel Telescope/Horizon, Symfony Profiler, Debugbar, .idea, etc.). Rule ID: 9001005.",
+      "id": "honeypot-framework-debug",
+      "label": "Block framework debug probes",
+      "regex": "^(yes|no)$",
+      "type": "check"
+    },
+    "HONEYPOT_CUSTOM_PATHS": {
+      "context": "multisite",
+      "default": "",
+      "help": "Space-separated URI regex patterns to block as custom honeypot paths for this service. Patterns are combined into a single alternation. Example: ^/staging ^/internal/api ^/old-admin. Rule ID: 9001100.",
+      "id": "honeypot-custom-paths",
+      "label": "Custom honeypot URI patterns",
+      "regex": ".*",
+      "type": "text"
+    }
+  }
+}
